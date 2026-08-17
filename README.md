@@ -1,56 +1,29 @@
 # Threat-Hunting-Lab
 
-Welcome to my Threat Hunting Projects repository This repository showcases practical scenarios where I've applied threat hunting techniques to identify and mitigate potential security incidents. Each project demonstrates the use of tools and frameworks to simulate real-world threats and effectively respond to them.
+This repository is a workspace for original, reproducible threat-hunting case studies. It does not yet contain a completed repository-local hunt.
 
-## Platforms and Tools Used
-- **Windows 10 Virtual Machines (Microsoft Azure):** Simulated enterprise environments for testing and analysis.
-- **Endpoint Detection and Response (EDR):** Microsoft Defender for Endpoint (MDE) for identifying and mitigating threats.
-- **Kusto Query Language (KQL):** Querying for detailed log analysis.
-- **MITRE ATT&CK Framework:** For mapping adversary tactics and techniques.
+## Repository status
 
----
+No original KQL queries, telemetry excerpts, screenshots, or findings are committed here yet. The two scenarios previously listed in this README are externally authored learning references; they are not portfolio artifacts produced in this repository.
 
-## Projects
+## Learning references
 
-### [Threat Hunt Scenario: Data Exfiltration from Employee on PIP](https://github.com/PaulMiguelSec/Threat-Hunting-Projects/blob/main/Threat%20Hunt%20Scenario%3A%20Data%20Exfiltration%20from%20Employee%20on%20PIP.md)
-**Scenario Overview:**  
-Management suspects that an employee, Scott Firth, who was recently placed on a Performance Improvement Plan (PIP), may be planning to exfiltrate sensitive company data. The employee has administrative access to their device (LAB-WIN10).  
+- [Data Exfiltration from Employee on PIP](https://github.com/PaulMiguelSec/Threat-Hunting-Projects/blob/main/Threat%20Hunt%20Scenario%3A%20Data%20Exfiltration%20from%20Employee%20on%20PIP.md), by PaulMiguelSec
+- [Unauthorized TOR Usage](https://github.com/PaulMiguelSec/Threat-Hunting-Projects/blob/main/Threat%20Hunt%20Scenario%3A%20Unauthorized%20TOR%20Usage.md), by PaulMiguelSec
 
-**Objective:**  
-The goal of this threat hunt was to detect any attempts to compress and transfer sensitive files to unauthorized locations and mitigate potential risks.
+These links are retained as study material only. Their queries, evidence, and conclusions belong to the source repository.
 
-**Key Highlights:**
-- Analyzed endpoint logs for signs of file compression and unauthorized transfers.
-- Used KQL to detect anomalous behaviors in MDE logs.
-- Mapped findings to the MITRE ATT&CK framework for structured reporting.
+## Acceptance criteria for an original hunt
 
----
+A case study is ready to publish here only when it includes:
 
-### [Threat Hunt Scenario: Unauthorized TOR Usage](https://github.com/PaulMiguelSec/Threat-Hunting-Projects/blob/main/Threat%20Hunt%20Scenario%3A%20Unauthorized%20TOR%20Usage.md)
-**Scenario Overview:**  
-Management suspects that some employees may be using TOR browsers to bypass network security controls. Recent network logs show unusual encrypted traffic patterns and connections to known TOR entry nodes. Additionally, there are anonymous reports of employees discussing ways to access restricted sites during work hours.
+- A specific hunt question, hypothesis, and scope
+- The real data source and collection prerequisites
+- KQL checked against the current [Microsoft Defender XDR advanced hunting schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables)
+- Sanitized evidence from an actual execution, with enough context to reproduce the analysis
+- A timeline, findings, and a conclusion that distinguish observed facts from analyst inference
+- A specific MITRE ATT&CK technique or sub-technique mapping
+- Realistic false-positive scenarios and concrete tuning guidance
+- Containment, response, or follow-up recommendations tied to the findings
 
-**Objective:**  
-The goal of this threat hunt was to detect any TOR usage, analyze related security incidents, and mitigate potential risks.
-
-**Key Highlights:**
-- Investigated network logs to identify connections to TOR nodes.
-- Identified suspicious activity using KQL within MDE.
-- Alerted management about findings and proposed risk mitigation strategies.
-
----
-
-## Why These Projects Matter
-Threat hunting is a proactive approach to cybersecurity. These scenarios represent my ability to:
-- Simulate real-world security incidents.
-- Detect and analyze malicious behaviors using industry-standard tools.
-- Provide actionable insights and recommendations to improve security postures.
-
----
-
-## Future Plans
-I aim to expand this repository with more scenarios covering:
-- Insider threats
-- Advanced persistent threats (APTs)
-- Lateral movement detection
-- Ransomware detection and mitigation
+The first local case study will be added when its query, evidence, and analysis meet these requirements.
